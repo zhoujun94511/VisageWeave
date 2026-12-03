@@ -1,0 +1,20 @@
+services:
+  visageweave-server:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.server
+    ports:
+      - "8010:8010"
+    env_file:
+      - ../.env
+    volumes:
+      - ../models:/app/models:ro
+    restart: unless-stopped
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    network_mode: host
+    volumes:
+      - ./turnserver.conf:/etc/coturn/turnserver.conf:ro
+    profiles:
+      - turn

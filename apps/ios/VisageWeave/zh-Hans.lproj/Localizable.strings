@@ -1,0 +1,14 @@
+"mode_live" = "实时";
+"mode_image" = "图片";
+"mode_video" = "视频";
+"settings" = "设置";
+"source_portrait" = "源人像";
+"start_swap" = "开始换脸";
+"start_generate" = "开始生成";
+"stop" = "停止";
+"pause" = "暂停";
+"resume" = "继续";
+"pick_target" = "选目标";
+"share" = "分享";
+"flip_cam" = "切镜头";
+"done" = "完成";

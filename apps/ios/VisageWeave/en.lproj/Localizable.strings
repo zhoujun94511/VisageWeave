@@ -1,0 +1,14 @@
+"mode_live" = "Live";
+"mode_image" = "Image";
+"mode_video" = "Video";
+"settings" = "Settings";
+"source_portrait" = "Source";
+"start_swap" = "Start Swap";
+"start_generate" = "Generate";
+"stop" = "Stop";
+"pause" = "Pause";
+"resume" = "Resume";
+"pick_target" = "Target";
+"share" = "Share";
+"flip_cam" = "Flip";
+"done" = "Done";

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleName</key>
+  <string>VisageWeave</string>
+  <key>CFBundleIdentifier</key>
+  <string>org.visageweave.desktop</string>
+  <key>NSCameraUsageDescription</key>
+  <string>VisageWeave captures camera video to stream to your configured server for face-swap preview.</string>
+  <key>NSMicrophoneUsageDescription</key>
+  <string>Optional microphone access when you explicitly record processed video with audio.</string>
+</dict>
+</plist>

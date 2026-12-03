@@ -1,0 +1,68 @@
+# Python
+.venv/
+.venv-coreml/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# IDE & OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Models & Runtime Data (NEVER commit weights or user frames)
+models/*
+!models/.gitkeep
+*.onnx
+*.onnx.data
+*.mlpackage
+*.mlmodelc
+*.pth
+*.pt
+*.dfm
+uploads/
+recordings/
+.certs/
+.env
+.env.*
+!.env.example
+
+# Web
+apps/web/node_modules/
+apps/web/dist/
+
+# Desktop & Packaging builds
+build/
+dist/
+apps/desktop/build/
+apps/desktop/dist/
+services/media_gw/visageweave-media-gw
+services/media_gw/visageweave-media-gw.exe
+packaging/AppIcon.icns
+packaging/AppIcon.iconset/
+
+# Android
+apps/android/.gradle/
+apps/android/.kotlin/
+apps/android/build/
+apps/android/app/build/
+apps/android/app/.cxx/
+apps/android/local.properties
+apps/android/app/src/main/jniLibs/**/*.so
+*.apk
+*.aab
+*.iml
+
+# iOS
+apps/ios/DerivedData/
+apps/ios/build/
+*.xcuserstate
+xcuserdata/
+
+# Logs & coverage
+*.log
+.coverage
+htmlcov/

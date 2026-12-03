@@ -1,0 +1,17 @@
+# Optional macOS-only tools. Install after requirements.txt:
+#   pip install -r requirements-mac.txt
+#
+# These are not required to run the server, Web UI, or desktop app.
+# coremltools / torch / onnx2torch: scripts/convert_coreml_models.py
+# pyinstaller: scripts/build_desktop.sh
+#
+# Versions match the local Apple Silicon environment used to produce
+# the current CoreML and desktop packages (2026-12-02).
+# This is not a full virtualenv lock; do not replace requirements.txt with it.
+
+coremltools==9.0
+onnx2torch==1.5.15
+torch==2.15.0
+torchvision==0.29.2
+pyinstaller==6.22.3
+pyinstaller-hooks-contrib==2026.10

@@ -1,0 +1,67 @@
+name: VisageWeave CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  server-and-core-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install fastapi "uvicorn[standard]" python-multipart websockets pydantic pydantic-settings httpx pytest pytest-asyncio numpy opencv-python-headless pillow aiortc av onnxruntime ruff
+      - run: ruff check contracts packages services tests
+      - run: pytest -v
+
+  web-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - working-directory: apps/web
+        run: npm ci && npm run build
+
+  desktop-check:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6 opencv-python-headless numpy httpx aiortc av pydantic pydantic-settings onnxruntime
+      - run: python -c "import apps.desktop.camera, apps.desktop.webrtc_client, apps.desktop.main; print('Desktop imports OK')"
+
+  android-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+      - working-directory: apps/android
+        run: gradle assembleDebug
+
+  ios-build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen
+      - working-directory: apps/ios
+        run: |
+          xcodegen generate
+          xcodebuild -project VisageWeave.xcodeproj -scheme VisageWeave -destination 'generic/platform=iOS' CODE_SIGNING_ALLOWED=NO build
